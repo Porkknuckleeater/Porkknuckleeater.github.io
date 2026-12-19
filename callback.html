@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Authorisation code</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px">
+<h1>Authorisation complete</h1>
+<p>Copy the code below and paste it back to Muse in chat, or copy the full address from the browser bar.</p>
+<pre id="code" style="background:#f4f4f4;padding:12px;word-break:break-all;white-space:pre-wrap"></pre>
+<p id="err" style="color:#b00020"></p>
+<script>
+const p = new URLSearchParams(location.search);
+document.getElementById('code').textContent = p.get('code') || '(no code parameter found)';
+if (p.get('error')) document.getElementById('err').textContent = 'Error: ' + p.get('error') + ' ' + (p.get('error_description') || '');
+</script>
+</body>
+</html>
